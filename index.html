@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aroundworld – inšpirácia na cestovanie a objavovanie sveta.">
+    <title>Aroundworld | Domov</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        .home-dest-card {
+            cursor: pointer;
+            transition: transform .22s ease, box-shadow .22s ease;
+        }
+        .home-dest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 50px rgba(28, 49, 82, .16);
+        }
+        #homeDestModal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(13, 29, 50, .75);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #homeDestModal.open {
+            display: flex !important;
+        }
+        #homeDestModal .modal-box {
+            background: #fff;
+            border-radius: 26px;
+            width: min(780px, 100%);
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(10, 20, 40, .35);
+            position: relative;
+        }
+        #homeDestModal .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(20, 36, 59, .85);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 2;
+        }
+        #homeDestModal .modal-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+        #homeDestModal .modal-body {
+            padding: 28px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-wrap">
+
+        <a class="logo" href="index.html">
+            <span class="logo-mark">✈</span> Aroundworld
+        </a>
+
+        <input class="menu-toggle" type="checkbox" id="menu">
+        <label class="menu-icon" for="menu" aria-label="Otvoriť menu">☰</label>
+
+        <nav class="nav">
+            <a href="index.html" class="active">Domov</a>
+            <a href="destinacie.html">Destinácie</a>
+            <a href="galerie.html">Galéria</a>
+            <a href="omne.html">O mne</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container hero-content">
+
+            <span class="eyebrow">🌍 Objavuj. Cestuj. Zaži.</span>
+
+            <h1>
+                Svet čaká.<br>
+                Poď ho objaviť.
+            </h1>
+
+            <p>
+                Vitaj na Aroundworld – mieste plnom cestovateľskej
+                inšpirácie, krásnych miest a nápadov na tvoje
+                ďalšie dobrodružstvo.
+            </p>
+
+            <a class="btn" href="destinacie.html">
+                Objaviť destinácie →
+            </a>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="kicker">Kam vyraziť?</span>
+                    <h2>Obľúbené destinácie</h2>
+                    <p>Tri miesta, ktoré stoja za návštevu. Klikni na kartu pre zväčšenie a viac informácií.</p>
+                </div>
+
+                <a class="btn btn-blue" href="destinacie.html">
+                    Všetky destinácie →
+                </a>
+            </div>
+
+            <div class="card-grid">
+
+                <article class="travel-card destination-card home-dest-card"
+                         onclick="openHomeCard(this)"
+                         data-full-desc="Pobrežie Amalfi v južnom Taliansku spája strmé útesy, pastelové mestečká Positano a Ravello, voňavé citrónové háje a výhľady na azúrové more. Je to ideálne miesto na pomalé prechádzky uličkami, výbornú taliansku kuchyňu a výlety loďou popri pobreží.">
+                    <img
+                            src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85"
+                            alt="Farebné domčeky na pobreží talianskej dedinky">
+                    <div class="card-body">
+                        <span class="tag">Taliansko</span>
+                        <h3>Amalfi – farby pri mori</h3>
+                        <p>
+                            Úzke uličky, citrónové záhrady a nádherné
+                            výhľady na Stredozemné more.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="travel-card destination-card home-dest-card"
+                         onclick="openHomeCard(this)"
+                         data-full-desc="Horské údolia a krištáľovo čisté jazerá ponúkajú dokonalý oddych od ruchu veľkomiest. Či už si vyberieš jednodňovú turistiku po hrebeňoch alebo pokojné ráno pri vode s výhľadom na okolité štíty, príroda tu vždy dobije energiu.">
+                    <img
+                            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+                            alt="Horská krajina s jazerom a zelenými lúkami">
+                    <div class="card-body">
+                        <span class="tag">Príroda</span>
+                        <h3>Hory a pokoj</h3>
+                        <p>
+                            Načerpaj energiu na turistických chodníkoch
+                            a pri horských jazerách.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="travel-card destination-card home-dest-card"
+                         onclick="openHomeCard(this)"
+                         data-full-desc="Bangkok je kontrastom starobylých zlatých chrámov, plavieb po rieke Chao Phraya, živých nočných trhov a známeho pouličného jedla. Mesto má obrovskú energiu a každá štvrť ti ukáže úplne inú tvár Thajska.">
+                    <img
+                            src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1200&q=85"
+                            alt="Tradičná thajská architektúra a chrám">
+                    <div class="card-body">
+                        <span class="tag">Thajsko</span>
+                        <h3>Bangkok – pulzujúce mesto</h3>
+                        <p>
+                            Objav exotické chute, rušné trhy
+                            a jedinečnú kultúru.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container feature-band">
+
+            <div>
+                <span class="kicker">Cestovateľský tip</span>
+
+                <h2>
+                    Najkrajšie zážitky sa začínajú plánom.
+                </h2>
+
+                <p>
+                    Pred cestou si zisti miestne zvyky, priprav si
+                    rozpočet a nechaj si priestor aj na spontánne
+                    objavy. Nemusíš precestovať celý svet naraz –
+                    stačí začať.
+                </p>
+
+                <a class="btn btn-blue" href="omne.html">
+                    Viac o stránke
+                </a>
+            </div>
+
+            <img
+                    src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=80"
+                    alt="Otvorený cestovný sprievodca a mapa na stole">
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+
+        <a class="logo" href="index.html">
+            <span class="logo-mark">✈</span> Aroundworld
+        </a>
+
+        <p>© 2026 Aroundworld. Školský projekt o cestovaní.</p>
+
+        <div class="footer-links">
+            <a href="destinacie.html">Destinácie</a>
+            <a href="galerie.html">Galéria</a>
+            <a href="omne.html">O mne</a>
+        </div>
+
+    </div>
+</footer>
+
+<!-- Zväčšený detail obľúbenej destinácie -->
+<div id="homeDestModal" aria-hidden="true" onclick="if(event.target === this) closeHomeCard()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close" onclick="closeHomeCard()" aria-label="Zavrieť">✕</button>
+        <img class="modal-img" id="homeModalImg" src="" alt="">
+        <div class="modal-body">
+            <span class="tag" id="homeModalTag"></span>
+            <h2 id="homeModalTitle"></h2>
+            <p id="homeModalDesc" style="font-size: 1.05rem; line-height: 1.75;"></p>
+            <a class="btn btn-blue" href="destinacie.html" style="margin-top: 6px;">
+                Prejsť na všetky destinácie →
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openHomeCard(card) {
+        const modal = document.getElementById('homeDestModal');
+        const img = card.querySelector('img');
+        const tag = card.querySelector('.tag');
+        const title = card.querySelector('h3');
+
+        document.getElementById('homeModalImg').src = img ? img.src : '';
+        document.getElementById('homeModalImg').alt = img ? img.alt : '';
+        document.getElementById('homeModalTag').textContent = tag ? tag.textContent : '';
+        document.getElementById('homeModalTitle').textContent = title ? title.textContent : '';
+        document.getElementById('homeModalDesc').textContent = card.getAttribute('data-full-desc') || '';
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeHomeCard() {
+        const modal = document.getElementById('homeDestModal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeHomeCard();
+    });
+</script>
+
+</body>
+</html>
